@@ -119,7 +119,7 @@ liteTest('userRequests: the task itself is never a request', () => {
 liteTest('README and CHANGELOG: the ruling, the reason, userRequests and the new size', () => {
   const r = readLite('README.md'), c = readLite('CHANGELOG.md');
   assert.match(r, /- From Lite 2\.2\.4, the appeal's severity block gives the judge's whole ruling for each finding, and elsewhere a reason is quoted only from the judge's `Reason:` line\./);
-  assert.match(r, /when the skill loaded \(4,487\)/);
+  assert.match(r, /when the skill loaded \(4,416\)/);
   const e = c.slice(c.indexOf('## 2.2.4'), c.indexOf('## 2.2.3'));
   assert.match(e, /- \*\*The appeal gets the judge's whole ruling\.\*\* In the 2\.2\.3 run the judge wrote no "Reason:" line/);
   assert.match(e, /the list says "see the judge's ruling" and the log has `null`, never "no reason given"/);

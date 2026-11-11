@@ -22,7 +22,7 @@ const SHORT = '- **Log every deviation.** Whenever you do anything differently f
 liteTest('SKILL.md: a short deviation rule, last, and the file stays small', () => {
   const s = readLite('skills/council-dial-lite/SKILL.md');
   assert.ok(s.endsWith(SHORT + '\n'), 'the short version is the last rule');
-  // Measured at about 4,490 tokens as loaded with a 121-character path (13,074 bytes on disk). Keep it from growing.
+  // Measured at about 4,420 tokens as loaded with a 121-character path (12,819 bytes on disk). Keep it from growing.
   assert.ok(Buffer.byteLength(s) <= 13100, `SKILL.md is ${Buffer.byteLength(s)} bytes; keep it under 4,500 tokens as loaded`);
   assert.doesNotMatch(s, /Two other kinds of difference aren't deviations either/);
   assert.doesNotMatch(s, /with `\(after review\)` after it instead/);
@@ -106,9 +106,9 @@ liteTest('the full edition\'s severity block takes the reason section 5 defines;
 
 liteTest('README and CHANGELOG: 2.2.3, the measured size, and the 2.2.2 installed run', () => {
   const r = readLite('README.md'), c = readLite('CHANGELOG.md');
-  assert.match(r, /SKILL\.md as loaded \(with its paths filled in for an installed copy\) is about 4,490 tokens on both Opus 5\.5 and Sonnet 5\.5, with a 121-character install path/);
-  assert.match(r, /pasting the same text into a plain prompt gave 4,458/);
-  assert.match(r, /- After a compaction, Claude Code keeps SKILL\.md \(about 4,490 tokens in our measurement/);
+  assert.match(r, /SKILL\.md as loaded \(with its paths filled in for an installed copy\) is about 4,420 tokens on both Opus 5\.5 and Sonnet 5\.5, with a 121-character install path/);
+  assert.match(r, /pasting the same text into a plain prompt gave 4,387/);
+  assert.match(r, /- After a compaction, Claude Code keeps SKILL\.md \(about 4,420 tokens in our measurement/);
   assert.match(r, /one claude\.ai connector's instructions added about 710 tokens to each council agent's context/);
   // From the 2.2.4 text-only commit, Planned lists the next version's work, above 2.2.4.
   assert.ok(!c.includes('## Planned') || c.indexOf('## Planned') < c.indexOf('## 2.2.4'));

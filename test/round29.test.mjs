@@ -32,7 +32,7 @@ liteTest('run.md: a block-tag lookalike stops the run until the user chooses, wi
 
 liteTest('README: what has been tested, the installed copy\'s read prompt, where it works, limits, troubleshooting, versions', () => {
   const r = readLite('README.md');
-  assert.match(r, /It needs Claude Code 2\.1\.292 or later: Claude Code's docs give 2\.1\.292 for setting a seat's effort, and 2\.1\.271 for `omitClaudeMd`/);
+  assert.match(r, /It needs Claude Code 2\.1\.292 or later, which Claude Code's docs give for setting a seat's effort\./);
   assert.ok(r.indexOf('It needs Claude Code 2.1.292 or later') < r.indexOf('## Quick start'), 'the minimum version is near the top');
   assert.match(r, /`<plugin root>\/cache\/<marketplace>\/council-dial-lite\/<version>\/skills\/council-dial-lite`/);
   assert.match(r, /the 2\.2\.0 to 2\.2\.4 Standard councils ran from an installed copy/);
@@ -45,7 +45,7 @@ liteTest('README: what has been tested, the installed copy\'s read prompt, where
   assert.match(r, /The directory told us it accepts scripts only from Verified organizations/);
   assert.doesNotMatch(r, /\]\(CHANGELOG\.md/, 'changelog links are full URLs');
   assert.ok(r.includes(`](${CL}#test-runs)`) && r.includes(`](${CL}#why-only-lite-is-submitted)`));
-  assert.match(r, /SKILL\.md as loaded \(with its paths filled in for an installed copy\) is about 4,490 tokens on both Opus 5\.5 and Sonnet 5\.5/);
+  assert.match(r, /SKILL\.md as loaded \(with its paths filled in for an installed copy\) is about 4,420 tokens on both Opus 5\.5 and Sonnet 5\.5/);
 });
 
 liteTest('CHANGELOG: 2.2.2, and the three latest runs in Test runs, with their figures', () => {

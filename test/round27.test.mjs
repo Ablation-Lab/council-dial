@@ -30,12 +30,13 @@ test('full edition: the read-only agent starts without CLAUDE.md files, and the 
   }
 });
 
-liteTest('the agent definition: omitClaudeMd, and the rest the same as the full edition\'s apart from the edition names', () => {
+liteTest('the agent definition: no omitClaudeMd from Lite 2.2.5, and the rest the same as the full edition\'s apart from the edition names', () => {
   const lite = readLite('agents/council-reader.md');
-  assert.match(lite, /\ntools: Read, Grep, Glob\nomitClaudeMd: true\n---\n/);
+  assert.match(lite, /\ntools: Read, Grep, Glob\n---\n/);
+  assert.doesNotMatch(lite, /omitClaudeMd/);
   const strip = t => t.replace(/Council Dial Lite('s)?/g, 'Council Dial$1').replace(/ and for the check always/, '');
   assert.equal(strip(lite).split('\n').filter(l => !l.startsWith('description:')).join('\n'),
-    read('plugin/agents/council-reader.md').split('\n').filter(l => !l.startsWith('description:')).join('\n'));
+    read('plugin/agents/council-reader.md').split('\n').filter(l => !l.startsWith('description:') && l !== 'omitClaudeMd: true').join('\n'));
 });
 
 liteTest('every version in plan.md matches plugin.json and the marketplace entry', () => {

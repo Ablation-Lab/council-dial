@@ -112,7 +112,7 @@ liteTest('one citation form everywhere, a finding order, and what the summary ho
 
 liteTest('the plan confirms the description every brief gets, and gives each seat in one fixed wording', () => {
   const skill = LITE_SKILL();
-  assert.match(skill, /`Description every brief will get: <description>`, say it goes word for word into the brief of every agent of this council that gets it \(name them for this type: its reviewers, and its debate agents, judge and baseline reviewer if it has them; the appeal never gets it, and the check sees it only inside the saved briefs it compares\) and is all the council's prompts say about the target apart from its paths \(Claude Code adds some context of its own, which the README's Limits list\), and ask the user to confirm or change it, together with the yes\./);
+  assert.match(skill, /`Description every brief will get: <description>`, say it goes word for word into the brief of every agent of this council that gets it \(name them for this type: its reviewers, and its debate agents, judge and baseline reviewer if it has them; the appeal never gets it, and the check sees it only inside the saved briefs it compares\) and is all the council's prompts say about the target apart from its paths \(Claude Code adds some context of its own, the project's `CLAUDE\.md` files included, which the README's Limits list\), and ask the user to confirm or change it, together with the yes\./);
   assert.match(skill, /write `model not set, so it runs on <models\.env> \(CLAUDE_CODE_SUBAGENT_MODEL\)`/);
   assert.match(skill, /`effort not set, so it runs at this session's level, which Lite can't read`/);
   assert.match(skill, /`<seat>: model not set, so it inherits this session's model \(<models\.main, or "unknown">\)`/);
