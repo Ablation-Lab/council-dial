@@ -118,7 +118,7 @@ test('full edition: the user\'s-calls flow re-logs with only the item changed, a
 test('full edition READMEs: the research intro, the connector limit and the 1.7.0 notes, in step', () => {
   for (const f of ['README.md', 'plugin/README.md']) {
     const r = read(f);
-    assert.match(r, /\*\*Why it exists:\*\* Council Dial is part of Ablation Lab's open research into how AI agents behave and how they review each other's work\./, f);
+    assert.match(r, /\*\*Why it exists:\*\* Council Dial is part of Ablation Lab's independent research into how AI agents behave and how they review each other's work\./, f);
     assert.match(r, /The research is described at \[ablationlab\.org\]\(https:\/\/ablationlab\.org\)\./, f);
     assert.match(r, /- Connectors you've enabled can reach every council agent\./, f);
     assert.match(r, /Only 2 of the 13 mentioned it in their NOTES:, so agents usually don't report it\. Council Dial can't stop that\./, f);
@@ -182,7 +182,7 @@ liteTest('sections 5, 7, 8 and 10: early checks, the tally, the judge\'s reason,
 
 liteTest('README: the research intro, the connector limit, the 2.0.0 runs and 2.1.0', () => {
   const r = (readLite('README.md') + '\n' + readLite('CHANGELOG.md'));
-  assert.match(r, /\*\*Why it exists:\*\* Council Dial is part of Ablation Lab's open research into how AI agents behave and how they review each other's work\./);
+  assert.match(r, /\*\*Why it exists:\*\* Council Dial is part of Ablation Lab's independent research into how AI agents behave and how they review each other's work\./);
   assert.ok(r.indexOf('**Why it exists:**') < r.indexOf('## Quick start'));
   assert.match(r, /The research is described at \[ablationlab\.org\]\(https:\/\/ablationlab\.org\)\./);
   assert.match(r, /- Connectors you've enabled can reach every council agent\. Claude Code's \[MCP docs\]\(https:\/\/code\.claude\.com\/docs\/en\/mcp\) say/);

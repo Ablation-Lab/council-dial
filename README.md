@@ -10,7 +10,7 @@ It's for people who already review work with Claude Code and want to know which 
 
 It's a research tool. It doesn't claim that any setup, including the judge and the appeal, works better than another; the log is there so you can measure that on your own work.
 
-**Why it exists:** Council Dial is part of Ablation Lab's open research into how AI agents behave and how they review each other's work. It started from asking Claude to start a council of separate reviewer agents instead of reviewing alone, and asks whether a council finds more real problems than a single reviewer for the same tokens, and which kind works best. Council Dial runs those councils on your own material and logs what each one found, so you can measure that yourself. The research is described at [ablationlab.org](https://ablationlab.org).
+**Why it exists:** Council Dial is part of Ablation Lab's independent research into how AI agents behave and how they review each other's work. It started from asking Claude to start a council of separate reviewer agents instead of reviewing alone, and asks whether a council finds more real problems than a single reviewer for the same tokens, and which kind works best. Council Dial runs those councils on your own material and logs what each one found, so you can measure that yourself. The research is described at [ablationlab.org](https://ablationlab.org).
 
 ## Quick start
 

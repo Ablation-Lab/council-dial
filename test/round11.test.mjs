@@ -112,13 +112,9 @@ liteTest('holds only Markdown, JSON, the licence, plain repository files and the
   const eol = git('ls-files', '--eol');
   if (eol != null) for (const line of eol.trim().split('\n')) if (!line.endsWith('.png')) assert.match(line, /^i\/lf /, line);
   for (const sys of ['.DS_Store', 'Thumbs.db', 'desktop.ini']) assert.match(readLite('.gitignore'), new RegExp(`^${sys.replace('.', '\\.')}$`, 'm'));
-  // No git hooks set up in the clone: core.hooksPath unset in its own config, and only git's own
-  // .sample hooks in its hooks folder (found through git, so a worktree's real git folder is read).
-  if (git('rev-parse', '--git-dir') != null) {
-    assert.equal((git('config', '--local', '--get', 'core.hooksPath') ?? '').trim(), '');
-    const hooks = path.resolve(LITE, git('rev-parse', '--git-path', 'hooks').trim());
-    if (fs.existsSync(hooks)) assert.deepEqual(fs.readdirSync(hooks).filter(h => !h.endsWith('.sample')), []);
-  }
+  // The .git folder is skipped: hooks and config there are the local clone's own, not part of what
+  // Lite ships, so a local privacy check or push guard doesn't count. A hook committed to the repo
+  // would still fail the file list above.
 });
 
 liteTest('when COUNCIL_DIAL_LITE_REQUIRED is set, everything checked is committed in the clone', { skip: !REQUIRED ? 'set COUNCIL_DIAL_LITE_REQUIRED=1 to also check the clone is committed' : false }, () => {
