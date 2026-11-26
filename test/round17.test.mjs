@@ -114,7 +114,7 @@ const checkModels = (md, f) => {
   assert.match(s, /Sonnet at low effort was the one weak combination, at 9 of 18\./, f);
   assert.match(s, /Under the original answer key, which accepted R4 only at MED or HIGH, the figures were Opus 37 of 42, Haiku 32 of 42 and Sonnet 25 of 42\./, f);
   assert.match(s, /With its worst case spelled out, both rated R4 critical; with a plain description, one rated it medium and the other low\. That's a hint from two raters and one item, not yet tested on judges or appeals: they may be swayed by how dramatically a finding is written\./, f);
-  assert.match(s, /https:\/\/github\.com\/Ablation-Lab\/evolving-review-councils\/blob\/main\/core-method\/experiment-plan\.md#appeal-stress-test-first-runs-8-nov-2026/, f);
+  assert.match(s, /written up in the research notes, under \"Appeal stress test: first runs \(8 Nov 2026\)\"\. The notes are private until the paper; see \[ablationlab\.org\]\(https:\/\/ablationlab\.org\)\./, f);
   assert.match(s, /The revised figures rest on two AI chat models' ratings, and single ratings are noisy\./, f);
   assert.doesNotMatch(s, /about 88%|about 60%|Half of the severity misses/, f);
   return s;

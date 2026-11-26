@@ -10,7 +10,7 @@ It's for people who already review work with Claude Code and want to know which 
 
 It's a research tool. It doesn't claim that any setup, including the judge and the appeal, works better than another; the log is there so you can measure that on your own work.
 
-**Why it exists:** Council Dial is part of Ablation Lab's open research into how AI agents behave and how they review each other's work. It started from asking Claude to start a council of separate reviewer agents instead of reviewing alone, and asks whether a council finds more real problems than a single reviewer for the same tokens, and which kind works best. Council Dial runs those councils on your own material and logs what each one found, so you can measure that yourself. The research is at [Ablation-Lab/evolving-review-councils](https://github.com/Ablation-Lab/evolving-review-councils).
+**Why it exists:** Council Dial is part of Ablation Lab's open research into how AI agents behave and how they review each other's work. It started from asking Claude to start a council of separate reviewer agents instead of reviewing alone, and asks whether a council finds more real problems than a single reviewer for the same tokens, and which kind works best. Council Dial runs those councils on your own material and logs what each one found, so you can measure that yourself. The research is described at [ablationlab.org](https://ablationlab.org).
 
 ## Quick start
 
@@ -173,7 +173,7 @@ In a direct test of the appeal, brief version 3's appeal (its brief is the same 
   - The revised figures rest on two AI chat models' ratings, and single ratings are noisy.
   - Each wrong judge decision could be refuted by reading the material, so the batch says nothing about cases where it can't.
 
-The batch, with its revised headline, is written up in the research repository, [evolving-review-councils](https://github.com/Ablation-Lab/evolving-review-councils/blob/main/core-method/experiment-plan.md#appeal-stress-test-first-runs-8-nov-2026), under "Appeal stress test: first runs (8 Nov 2026)". To try this on your own material, add a seat's model to a council prompt, such as `with the appeal on Haiku` (Claude plans with `--seat-model 'appeal=haiku'`) or `with the appeal on Opus`, and compare the runs in your log.
+The batch, with its revised headline, is written up in the research notes, under "Appeal stress test: first runs (8 Nov 2026)". The notes are private until the paper; see [ablationlab.org](https://ablationlab.org). To try this on your own material, add a seat's model to a council prompt, such as `with the appeal on Haiku` (Claude plans with `--seat-model 'appeal=haiku'`) or `with the appeal on Opus`, and compare the runs in your log.
 
 ## Where it works
 
